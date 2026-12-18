@@ -17,31 +17,30 @@ It does not cover:
 
 ### Local supervision state
 
-From preparation through retirement of one signed owner assignment under
+From preparation through retirement of one owner-approved Orcman assignment under
 this exemption, the exemption also covers only this local state:
 
-- the new worker branch named by the assignment's signed `outputBranch`,
-  created by the owner's `ao spawn` at the signed base commit;
+- the new worker branch named by the assignment's approved `outputBranch`,
+  created by Orcman through AO at the approved base commit;
 - the lead branch `orchestrator/dispose-repo-orchestrator`, checked out by
-  the owner's `ao spawn` only if it does not exist or already points at the
-  signed base commit;
+  Orcman through AO and, if it is older, fast-forwarded to the approved base
+  commit;
 - AO linked worktrees for those two branches, with their Git metadata,
   branch tracking entries and fetch results;
 - the ref `refs/orcman/<assignmentId>` created by `orcman retire`.
 
-These branches and the ref stay local and at the signed base commit. Files
+These branches and the ref stay local and at the approved base commit. Files
 in the worktrees stay unchanged. Tracking entries do not permit a push.
 This section does not cover:
 
 - any branch, ref or `ao spawn` started by an agent;
-- moving, resetting or deleting any branch or ref, including to meet the
-  conditions above;
+- moving, resetting or deleting any branch or ref except as described above;
 - `refs/ao/snapshots/*`, which appear only when a file changes.
 
 Retirement removes the worktrees. The branches, the ref and the tracking
 entries remain. This file grants no authority to move or remove them.
 
-Work under this exemption runs only through a signed owner assignment and
-stays local. This file grants no authority by itself. Every restriction in
+Work under this exemption runs only through an assignment the owner approved
+in Orcman, and stays local. This file grants no authority by itself. Every restriction in
 the assignment, the Orcman policies and the owner's instructions still
 applies.
